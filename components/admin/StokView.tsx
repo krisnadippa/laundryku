@@ -86,17 +86,27 @@ export function StokView() {
   const lowStockCount = items.filter((item) => item.stock <= item.min).length;
 
   const adjustStock = async (id: string, delta: number) => {
+    const target = items.find((item) => item.id === id);
+    if (!target) return;
+    const nextStock = Math.max(0, target.stock + delta);
+    const actualDelta = nextStock - target.stock;
+    if (actualDelta === 0) return;
+
     setItems((prev) =>
-      prev.map((item) =>
-        item.id === id ? { ...item, stock: Math.max(0, item.stock + delta) } : item,
-      ),
+      prev.map((item) => (item.id === id ? { ...item, stock: nextStock } : item)),
     );
+    const costDelta = Math.abs(actualDelta) * target.price;
+    if (actualDelta < 0) {
+      setUsedCostTotal((prev) => prev + costDelta);
+    } else {
+      setRestockCostTotal((prev) => prev + costDelta);
+    }
+
     await fetch("/api/admin/stock", {
       method: "PATCH",
       headers: { "Content-Type": "application/json" },
       body: JSON.stringify({ id, delta }),
     });
-    await fetchStock();
   };
 
   const handleAddItem = async (event: FormEvent) => {

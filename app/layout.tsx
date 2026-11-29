@@ -22,6 +22,19 @@ export const metadata: Metadata = {
   },
   description:
     "Kelola laundry multi cabang dalam satu tempat: antrean cucian, POS, stok deterjen, dan laporan cabang.",
+  openGraph: {
+    title: "LaundryKu — SaaS Laundry Digital",
+    description:
+      "Kelola laundry multi cabang dalam satu tempat: antrean cucian, POS, stok deterjen, dan laporan cabang.",
+    siteName: "LaundryKu",
+    type: "website",
+  },
+  twitter: {
+    card: "summary",
+    title: "LaundryKu — SaaS Laundry Digital",
+    description:
+      "Kelola laundry multi cabang dalam satu tempat: antrean cucian, POS, stok deterjen, dan laporan cabang.",
+  },
 };
 
 export default function RootLayout({ children }: LayoutProps<"/">) {

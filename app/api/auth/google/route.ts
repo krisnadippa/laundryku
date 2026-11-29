@@ -1,5 +1,4 @@
 import { randomBytes } from "node:crypto";
-import { cookies } from "next/headers";
 import { NextResponse } from "next/server";
 import { OAUTH_STATE_COOKIE_NAME } from "@/lib/auth-server";
 import { isDatabaseConfigured } from "@/lib/db";
@@ -19,14 +18,6 @@ export async function GET(request: Request) {
   const redirectUri = `${appUrl.replace(/\/$/, "")}/api/auth/google/callback`;
 
   const state = randomBytes(24).toString("hex");
-  const cookieStore = await cookies();
-  cookieStore.set(OAUTH_STATE_COOKIE_NAME, state, {
-    httpOnly: true,
-    sameSite: "lax",
-    secure: process.env.NODE_ENV === "production",
-    path: "/",
-    maxAge: 60 * 10, // 10 menit
-  });
 
   const googleAuthUrl = new URL("https://accounts.google.com/o/oauth2/v2/auth");
   googleAuthUrl.searchParams.set("client_id", clientId);
@@ -36,5 +27,14 @@ export async function GET(request: Request) {
   googleAuthUrl.searchParams.set("state", state);
   googleAuthUrl.searchParams.set("prompt", "select_account");
 
-  return NextResponse.redirect(googleAuthUrl);
+  const response = NextResponse.redirect(googleAuthUrl);
+  response.cookies.set(OAUTH_STATE_COOKIE_NAME, state, {
+    httpOnly: true,
+    sameSite: "lax",
+    secure: process.env.NODE_ENV === "production",
+    path: "/",
+    maxAge: 60 * 10, // 10 menit
+  });
+
+  return response;
 }

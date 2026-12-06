@@ -45,8 +45,7 @@ export async function GET(request: Request) {
     return NextResponse.redirect(loginUrl);
   }
 
-  const appUrl = process.env.NEXT_PUBLIC_APP_URL?.trim() || url.origin;
-  const redirectUri = `${appUrl.replace(/\/$/, "")}/api/auth/google/callback`;
+  const redirectUri = `${url.origin}/api/auth/google/callback`;
 
   try {
     const tokenRes = await fetch("https://oauth2.googleapis.com/token", {

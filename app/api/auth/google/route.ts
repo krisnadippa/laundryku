@@ -14,8 +14,7 @@ export async function GET(request: Request) {
     return NextResponse.redirect(loginUrl);
   }
 
-  const appUrl = process.env.NEXT_PUBLIC_APP_URL?.trim() || url.origin;
-  const redirectUri = `${appUrl.replace(/\/$/, "")}/api/auth/google/callback`;
+  const redirectUri = `${url.origin}/api/auth/google/callback`;
 
   const state = randomBytes(24).toString("hex");
 

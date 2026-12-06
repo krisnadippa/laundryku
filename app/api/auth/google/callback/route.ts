@@ -133,7 +133,10 @@ export async function GET(request: Request) {
 
     await setSessionCookie(authUser);
     return NextResponse.redirect(
-      new URL(isNewOrIncomplete ? "/onboarding" : "/admin", url.origin),
+      new URL(
+        isNewOrIncomplete ? "/onboarding?login=success" : "/admin?login=success",
+        url.origin,
+      ),
     );
   } catch (err) {
     console.error("Google OAuth callback error:", err);

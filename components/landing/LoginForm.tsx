@@ -44,6 +44,7 @@ export function LoginForm({ mode = "login" }: { mode?: AuthMode }) {
   const [password, setPassword] = useState("");
   const [showPassword, setShowPassword] = useState(false);
   const [error, setError] = useState("");
+  const [success, setSuccess] = useState("");
   const [submitting, setSubmitting] = useState(false);
 
   const visibleError = error || oauthErrorMessage;
@@ -100,8 +101,17 @@ export function LoginForm({ mode = "login" }: { mode?: AuthMode }) {
         return;
       }
 
-      router.push(isRegister ? "/onboarding" : "/admin");
-      router.refresh();
+      setSuccess(
+        isRegister
+          ? "Pendaftaran berhasil! Mengarahkan ke pengisian profil usaha…"
+          : "Login berhasil! Mengarahkan ke dashboard…",
+      );
+      setTimeout(() => {
+        router.push(
+          isRegister ? "/onboarding?login=success" : "/admin?login=success",
+        );
+        router.refresh();
+      }, 600);
     } catch {
       setError("Tidak dapat terhubung ke server. Silakan coba lagi.");
       setSubmitting(false);
@@ -223,6 +233,15 @@ export function LoginForm({ mode = "login" }: { mode?: AuthMode }) {
             </button>
           </div>
         </div>
+
+        {success && (
+          <p
+            role="status"
+            className="rounded-xl border border-emerald-200 bg-emerald-50 px-3.5 py-2.5 text-sm font-semibold text-emerald-800"
+          >
+            {success}
+          </p>
+        )}
 
         {visibleError && (
           <p

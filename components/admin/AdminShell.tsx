@@ -1,9 +1,10 @@
 "use client";
 
 import { usePathname } from "next/navigation";
-import { useState, type ReactNode } from "react";
+import { Suspense, useState, type ReactNode } from "react";
 import type { AuthUser } from "@/lib/auth";
 import { AdminBottomNav } from "./AdminBottomNav";
+import { AdminQuickGuide } from "./AdminQuickGuide";
 import { AdminSidebar } from "./AdminSidebar";
 import { AdminTopbar } from "./AdminTopbar";
 import { BranchProvider } from "./BranchProvider";
@@ -36,7 +37,12 @@ export function AdminShell({
         <div className="lg:pl-[17rem]">
           <AdminTopbar onOpenMenu={() => setMenuOpen(true)} title={title} user={user} />
           <main className="px-4 pt-5 pb-24 sm:px-6 sm:pt-6 lg:px-8 lg:pb-8">
-            <div className="mx-auto w-full max-w-[90rem]">{children}</div>
+            <div className="mx-auto w-full max-w-[90rem]">
+              <Suspense fallback={null}>
+                <AdminQuickGuide userId={user.id} />
+              </Suspense>
+              {children}
+            </div>
           </main>
         </div>
         <AdminBottomNav />
